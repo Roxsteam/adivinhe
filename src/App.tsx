@@ -1,7 +1,8 @@
 import styles from "./app.module.css"
 
 import {Header} from "./components/Header"
-import { Tip } from "./components/tip"
+import { Tip } from "./components/Tip"
+import { Letter } from "./components/Letter"
 
 
 export default function App () {
@@ -15,6 +16,14 @@ function handleRestartGame(){
         <Header current={5} max={20} onRestart={handleRestartGame} />
         
         <Tip tip="Linguagem de programação dinânmica"/>
+
+        <Letter value="C"  />
+        <Letter value="D"  />
+        <Letter value="E"  />
+        <Letter value="F"  />
+        <Letter value="G"  />
+        <Letter value="A"  />
+        <Letter value="B"  />
         </main>
      </div>  
 }
