@@ -5,7 +5,6 @@ type Props = {
 value?: string
 }
 
-
 export function Letter({value = ""}: Props){
 
     return (
@@ -13,7 +12,4 @@ export function Letter({value = ""}: Props){
         <span>{value}</span>
     </div>
     )
-    
-
-
 }

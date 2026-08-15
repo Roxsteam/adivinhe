@@ -16,7 +16,7 @@ function handleRestartGame(){
         <Header current={5} max={20} onRestart={handleRestartGame} />
         
         <Tip tip="Linguagem de programação dinânmica"/>
-
+        <div className={styles.word}>
         <Letter value="C"  />
         <Letter value="D"  />
         <Letter value="E"  />
@@ -24,6 +24,7 @@ function handleRestartGame(){
         <Letter value="G"  />
         <Letter value="A"  />
         <Letter value="B"  />
+        </div>
         </main>
      </div>  
 }
