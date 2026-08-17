@@ -8,8 +8,8 @@ return <div className={styles.lettersUsed}>
 <h5>Letras Utilizadas</h5>
 
 <div>
-    <Letter value="X" size="small"/>
-    <Letter value="Y" size="small"/>
+    <Letter value="X" size="small" color="wrong"/>
+    <Letter value="Y" size="small" color="correct"/>
 </div>
 
 </div>
