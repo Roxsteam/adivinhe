@@ -1,4 +1,6 @@
 import styles from "./app.module.css"
+import { useEffect, useState } from "react"
+import { WORDS} from "./utils/words"
 
 import {Header} from "./components/Header"
 import { Tip } from "./components/Tip"
@@ -8,24 +10,58 @@ import { Button } from "./components/Button"
 import { LettersUsed } from "./components/LettersUsed"
 
 export default function App () {
+const [attempts, setAttempts] = useState(0)
+const [letter, setLetter] = useState("")
+const [challenge, setChallenge] = useState<Challenge | null>(null)
+
+
+type Challenge = {
+ id: number;
+ word: string;
+ tip: string;
+}
+
+
+
 
 function handleRestartGame(){
     alert("Reiniciar o jogo")
 }
 
+
+function startGame() {
+const index = Math.floor(Math.random() * WORDS.length)
+const randomWord = WORDS[index]
+
+setChallenge(randomWord)
+
+setAttempts(0)
+setLetter("")
+}
+
+useEffect(() => {startGame()}, [])
+
+// Retorna nada caso não tenha palavra carrega
+
+if(!challenge){
+    return
+}
+
     return <div className={styles.container}>
         <main>
-        <Header current={5} max={20} onRestart={handleRestartGame} />
+        <Header current={attempts} max={10} onRestart={handleRestartGame} />
         
         <Tip tip="Linguagem de programação dinânmica"/>
         <div className={styles.word}>
-        <Letter value="C"  />
-        <Letter value="D"  />
-        <Letter value="E"  />
-        <Letter value="F"  />
-        <Letter value="G"  />
-        <Letter value="A"  />
-        <Letter value="B"  />
+
+         {
+         challenge.word.split("").map(() => (
+             <Letter value=""  />
+            )            
+        )         
+    }
+       
+        
         </div>
 
     <h4>Palpite</h4>
