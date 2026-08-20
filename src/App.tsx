@@ -11,7 +11,7 @@ import { LettersUsed} from "./components/LettersUsed"
 import type {LettersUsedProps} from "./components/LettersUsed"
 
 export default function App () {
-const [attempts, setAttempts] = useState(0)
+const [score, setScore] = useState(0)
 const [letter, setLetter] = useState("")
 const [lettersUsed, setLettersUsed] = useState<LettersUsedProps[]>([])
 const [challenge, setChallenge] = useState<Challenge | null>(null)
@@ -31,8 +31,10 @@ const randomWord = WORDS[index]
 
 setChallenge(randomWord)
 
-setAttempts(0)
+// Resetando as variáveis ao iniciar o jogo
+setScore(0)
 setLetter("")
+setLettersUsed([])
 }
 
 function handleConfirm (){
@@ -52,11 +54,16 @@ if(exists) {
     return alert("VocÊ já utilizou a letra: " + value)
 }
 
+const hits = challenge.word.toUpperCase().split("").filter(
+(char) => char === value).length
+
+const correct = hits > 0
+const currentScore = score + hits
+setScore(currentScore)
+
 // Adicionar as letras utilizadas na lista
-setLettersUsed((prevState) => [...prevState, {value, correct:false}])
+setLettersUsed((prevState) => [...prevState, {value, correct}])
 setLetter("")
-
-
 }
 
 
@@ -71,20 +78,18 @@ if(!challenge){
 
     return <div className={styles.container}>
         <main>
-        <Header current={attempts} max={10} onRestart={handleRestartGame} />
+        <Header current={score} max={10} onRestart={handleRestartGame} />
         
-        <Tip tip="Linguagem de programação dinânmica"/>
+        <Tip tip={challenge.tip}/>
         <div className={styles.word}>
 
-         {
-         challenge.word.split("").map(() => (
-             <Letter value=""  />
-            )            
-        )         
-    }
-       
-        
-        </div>
+         {challenge.word.split("").map((letter, index) => {
+    const letterUsed = lettersUsed.find(
+        (used)=> used.value.toUpperCase() === letter.toUpperCase())            
+
+       return ( <Letter key={index} value={letterUsed?.value} color={letterUsed?.correct ? "correct" : "default"}  />
+            )}) }
+       </div>
 
     <h4>Palpite</h4>
 
