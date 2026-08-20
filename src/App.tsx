@@ -13,7 +13,7 @@ import type {LettersUsedProps} from "./components/LettersUsed"
 export default function App () {
 const [attempts, setAttempts] = useState(0)
 const [letter, setLetter] = useState("")
-const [lettersUsed, setLettersUsed] = useState<LettersUsedProps[]>([{value: "X", correct: true}])
+const [lettersUsed, setLettersUsed] = useState<LettersUsedProps[]>([])
 const [challenge, setChallenge] = useState<Challenge | null>(null)
 
 type Challenge = {
@@ -34,6 +34,32 @@ setChallenge(randomWord)
 setAttempts(0)
 setLetter("")
 }
+
+function handleConfirm (){
+// Verifica se tem o desafio
+    if (!challenge) {
+    return
+}
+    if(!letter.trim()) {
+        return alert("Digite uma letra")
+    }
+
+// Recuperar a letra digita no input
+const value = letter.toUpperCase()
+const exists = lettersUsed.find((used)=> used.value.toUpperCase() === value)
+
+if(exists) {
+    return alert("VocÊ já utilizou a letra: " + value)
+}
+
+// Adicionar as letras utilizadas na lista
+setLettersUsed((prevState) => [...prevState, {value, correct:false}])
+setLetter("")
+
+
+}
+
+
 
 useEffect(() => {startGame()}, [])
 
@@ -63,8 +89,14 @@ if(!challenge){
     <h4>Palpite</h4>
 
     <div className={styles.guess}>
-    <Input autoFocus maxLength={1} placeholder="?"/> 
-    <Button title="Confirmar"/>       
+    <Input
+    autoFocus
+    maxLength={1}
+    placeholder="?"
+    value = {letter}
+    onChange={(e)=>
+    setLetter(e.target.value)}/> 
+    <Button title="Confirmar" onClick={handleConfirm}/>       
     </div>
 
     <LettersUsed data={lettersUsed} />
