@@ -24,8 +24,10 @@ type Challenge = {
  tip: string;
 }
 function handleRestartGame(){
-    alert("Reiniciar o jogo")
-}
+   const isConfirmed = window.confirm("Você tem certeza que deseja reiniciar?")
+
+   if (isConfirmed) {
+    startGame()}}
 
 function startGame() {
 const index = Math.floor(Math.random() * WORDS.length)
@@ -124,7 +126,8 @@ if(!challenge){
 
     return <div className={styles.container}>
         <main>
-        <Header current={lettersUsed.length} max={challenge.word.length + ATTEMPTS_MARGIN} onRestart={handleRestartGame} />
+        <Header current={lettersUsed.length} max={challenge.word.length + ATTEMPTS_MARGIN}
+        onRestart={handleRestartGame} />
         
         <Tip tip={challenge.tip}/>
         <div className={styles.word}>
