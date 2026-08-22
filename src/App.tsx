@@ -54,8 +54,13 @@ const exists = lettersUsed.find((used)=>
     used.value.toUpperCase() === value)
 
 if(exists) {
-    return alert("VocÊ já utilizou a letra: " + value)
+    setLetter("")
+    return alert("Você já utilizou a letra: " + value)
 }
+
+
+
+
 
 const hits = challenge.word.toUpperCase().split("").filter(
 (char) => char === value).length
@@ -69,9 +74,45 @@ setLettersUsed((prevState) => [...prevState, {value, correct}])
 setLetter("")
 }
 
+function endGame(message: string) {
+alert(message)
+startGame()
+}
 
 
-useEffect(() => {startGame()}, [])
+useEffect(() => {
+    startGame() }, [])
+
+useEffect(()=>{
+// Verifica se tem um desafio
+if(!challenge){
+    return
+}
+
+// Usamos um setTimeOut para dá tempo de verificar a palavra que acertamos, antes de encerrar o jogo
+setTimeout(() => {
+if (score === challenge.word.length){
+  return endGame("Parabéns, você descobriu a palavra!")
+}
+
+// Tentativa limite que é a quantidade de letras da palavra desafio mais a margem definida.
+const attemptLimit = challenge.word.length + ATTEMPTS_MARGIN
+
+if (lettersUsed.length === attemptLimit) {
+    return endGame("Que pena! VocÊ usou todas as tentativas.")
+}
+
+
+
+}, 200)
+
+
+
+
+},
+[score, lettersUsed.length])
+
+
 
 // Retorna nada caso não tenha palavra carrega
 
