@@ -16,6 +16,8 @@ const [letter, setLetter] = useState("")
 const [lettersUsed, setLettersUsed] = useState<LettersUsedProps[]>([])
 const [challenge, setChallenge] = useState<Challenge | null>(null)
 
+const ATTEMPTS_MARGIN = 5
+
 type Challenge = {
  id: number;
  word: string;
@@ -48,7 +50,8 @@ function handleConfirm (){
 
 // Recuperar a letra digita no input
 const value = letter.toUpperCase()
-const exists = lettersUsed.find((used)=> used.value.toUpperCase() === value)
+const exists = lettersUsed.find((used)=>
+    used.value.toUpperCase() === value)
 
 if(exists) {
     return alert("VocÊ já utilizou a letra: " + value)
@@ -76,9 +79,11 @@ if(!challenge){
     return
 }
 
+
+
     return <div className={styles.container}>
         <main>
-        <Header current={score} max={10} onRestart={handleRestartGame} />
+        <Header current={lettersUsed.length} max={challenge.word.length + ATTEMPTS_MARGIN} onRestart={handleRestartGame} />
         
         <Tip tip={challenge.tip}/>
         <div className={styles.word}>
@@ -102,8 +107,8 @@ if(!challenge){
     onChange={(e)=>
     setLetter(e.target.value)}/> 
     <Button title="Confirmar" onClick={handleConfirm}/>       
+    
     </div>
-
     <LettersUsed data={lettersUsed} />
         </main>
      </div>  
